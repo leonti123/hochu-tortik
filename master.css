@@ -16,3 +16,4 @@
 .master-dialog [role=status]{margin:0;color:#7a3545}
 .master-dialog .choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:7px}
 .master-dialog label.check{display:flex;gap:8px;align-items:center;font-weight:400}
+.master-dialog form,.master-dialog fieldset,.master-body{grid-template-columns:minmax(0,1fr)}.master-dialog input:not([type=checkbox]),.master-dialog select,.master-dialog textarea{width:100%;min-width:0;box-sizing:border-box}
