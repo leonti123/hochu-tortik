@@ -9,9 +9,11 @@
 <meta name="theme-color" content="#3e2218">
 <link rel="preload" href="fonts/playfairdisplay-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/manrope-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<script>(function(){var c=new URLSearchParams(location.search).get("c");try{c=c||localStorage.getItem("ht-c")}catch(e){}if(!/^[123]$/.test(c||""))c="1";document.documentElement.dataset.c=c;})()</script>
+<script>document.write('<script src="data.js?v=' + Math.floor(Date.now()/60000) + '"><\/script>')</script>
+<script>(function(){var c=new URLSearchParams(location.search).get("c");try{c=c||localStorage.getItem("ht-c2")}catch(e){}if(!/^[123]$/.test(c||""))c=(window.SITE_DATA||{}).theme||"1";document.documentElement.dataset.c=c;})()</script>
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="master.css?v=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23f6d3da'/%3E%3Crect x='14' y='30' width='36' height='18' rx='4' fill='%233e2218'/%3E%3Cpath d='M14 34h36' stroke='%23c99a4b' stroke-width='3'/%3E%3Cpath d='M22 28l4-10 6 7 6-7 4 10z' fill='%23c99a4b'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -247,11 +249,6 @@
   </div>
   <div class="wrap faq" id="faq">
     <h2>Частые вопросы</h2>
-    <details><summary>За сколько дней заказывать торт?</summary><p>Чем раньше, тем лучше, особенно перед праздниками. Если торт нужен срочно, напишите: проверю, есть ли свободное время.</p></details>
-    <details><summary>Можно ли надпись или картинку на торте?</summary><p>Да. Надписи кремом, съедобная печать картинки или логотипа, фигурки и топперы. Пришлите пример, и обсудим.</p></details>
-    <details><summary>Какой минимальный вес?</summary><p>Бенто-торт весит около 500 г, обычные торты от 900 г. Вес подберём под количество гостей.</p></details>
-    <details><summary>Даёте ли вы чек?</summary><p>Да, я работаю как самозанятая и даю чек. Работаю с ИП и ООО, подходит для корпоративных подарков.</p></details>
-    <details><summary>Можно соединить разные вкусы в одном торте?</summary><p>Да, как в «СуперЧетверке» с четырьмя начинками. Расскажите, что любят гости.</p></details>
   </div>
 </section>
 
@@ -313,7 +310,7 @@
 <footer class="foot">
   <div class="wrap foot__in">
     <div class="foot__brand"><svg class="logo__ico" aria-hidden="true"><use href="#cake"/></svg><div><span class="logo__name">Хочу Тортик</span><p>Авторская кондитерская Марины Мальковой, Нижний Новгород</p></div></div>
-    <div class="foot__links"><a href="tel:+79506001614">+7 950 600-16-14</a><a href="https://max.ru/join/_dycQ0tgBWeWT4enAVSzcnD44iV35IKcRWuvS2cTBZU" target="_blank" rel="noopener">MAX</a><a href="https://vk.ru/club234014362" target="_blank" rel="noopener">Группа ВКонтакте</a></div>
+    <div class="foot__links"><a href="tel:+79506001614">+7 950 600-16-14</a><a href="https://max.ru/join/_dycQ0tgBWeWT4enAVSzcnD44iV35IKcRWuvS2cTBZU" target="_blank" rel="noopener">MAX</a><a href="https://vk.ru/club234014362" target="_blank" rel="noopener">Группа ВКонтакте</a><button type="button" class="master-open" id="master-open">Вход для мастера</button></div>
   </div>
 </footer>
 
@@ -332,7 +329,9 @@
   </div>
 </dialog>
 
-<script src="data.js?v=1"></script>
-<script src="app.js?v=4"></script>
+<script>window.MASTER_URL = "";</script>
+<script src="content.js?v=1"></script>
+<script src="app.js?v=5"></script>
+<script src="master.js?v=1"></script>
 </body>
 </html>
