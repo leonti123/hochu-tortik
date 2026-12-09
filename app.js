@@ -38,21 +38,30 @@ let cT = "cake";
 function drawCat() {
   const list = D.cat.filter(c => c.tab === cT);
   $("#cat").innerHTML = list.map(c => `<li><button type="button" data-i="${D.cat.indexOf(c)}"><img src="${esc(c.img)}" alt="${esc(c.t)}" loading="lazy" width="467" height="700"><div class="cat__b"><h3>${esc(c.t)}</h3><p>${esc(c.d)}</p><div class="cat__f"><span class="cat__w">${esc(c.w)}</span>${c.p ? `<span class="cat__p">${esc(c.p)}</span>` : `<span class="cat__p cat__p--ask">цена по весу</span>`}</div></div></button></li>`).join("");
-  $("#cNote").hidden = cT !== "ny";
 }
-$("#cat").addEventListener("click", e => {
-  const b = e.target.closest("button"); if (!b) return;
+function openCat(e) {
+  const b = e.target.closest("button[data-i]"); if (!b) return;
   const c = D.cat[b.dataset.i];
   const price = c.p ? c.p + (c.w && !c.w.startsWith("на фото") ? ", " + c.w : "") : "Цена зависит от веса и декора";
   openDlg(c.img, c.t, c.d, price, {what: c.what, comment: "Хочу заказать: " + c.t, fill: c.fill});
-});
+}
+$("#cat").addEventListener("click", openCat);
+$("#nyMore").addEventListener("click", openCat);
+/* новогодние позиции: в блоке «Новый год», кроме самой «СуперЧетверки» */
+const nyList = D.cat.filter(c => c.tab === "ny" && !/СуперЧетверк/.test(c.t));
+$("#nyMore").innerHTML = nyList.map(c => `<li><button type="button" data-i="${D.cat.indexOf(c)}"><img src="${esc(c.img)}" alt="${esc(c.t)}" loading="lazy" width="300" height="300"><span><b>${esc(c.t)}</b>${c.p ? esc(c.p) : "Подробнее"}</span></button></li>`).join("");
+$("#nyMore").closest(".wrap").hidden = !nyList.length;
 $$("#cTabs button").forEach(b => b.addEventListener("click", () => { cT = b.dataset.t; $$("#cTabs button").forEach(x => x.setAttribute("aria-selected", x === b)); drawCat(); }));
 drawCat();
 
 /* ---------- fillings ---------- */
 const COL = {malina: "#c2334a", klubnika: "#e4576b", vishnya: "#7d1f2c", tropic: "#f0a630", citrus: "#e2c440"};
 const colorOf = f => { const fr = f.fruit.split(" ").find(x => COL[x]); return fr ? COL[fr] : f.base === "choco" ? "#6b3d2a" : "#d9ad6c"; };
-$("#fills").innerHTML = D.fills.map(f => `<li style="--c:${colorOf(f)}"><h3>${esc(f.n)}</h3><p>${esc(f.d)}</p></li>`).join("");
+$("#fills").innerHTML = D.fills.map(f => `<li style="--c:${colorOf(f)}"><button type="button" data-f="${esc(f.n)}"><h3>${esc(f.n)}</h3><p>${esc(f.d)}</p><span class="fills__add">В заявку</span></button></li>`).join("");
+$("#fills").addEventListener("click", e => {
+  const b = e.target.closest("button[data-f]"); if (!b) return;
+  toOrder("Торт на праздник", "", b.dataset.f);
+});
 const sel = form.elements.fill;
 D.fills.forEach(f => sel.add(new Option(f.n)));
 form.elements.what.replaceChildren(...D.what.map(w => new Option(w.n)));

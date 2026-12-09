@@ -167,7 +167,11 @@ p{margin:0}
 
 /* fillings list */
 .fills{list-style:none;padding:0;margin:0;columns:3 300px;column-gap:20px}
-.fills li{break-inside:avoid;background:rgba(255,255,255,.93);border-radius:16px;padding:14px 16px;margin-bottom:14px;border-left:5px solid var(--c,var(--gold));box-shadow:0 6px 18px -14px rgba(40,10,30,.5)}
+.fills li{break-inside:avoid;margin-bottom:14px}
+.fills button{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;background:rgba(255,255,255,.93);border-radius:16px;padding:14px 16px;border-left:5px solid var(--c,var(--gold));box-shadow:0 6px 18px -14px rgba(40,10,30,.5);transition:transform .2s,box-shadow .2s}
+.fills button:hover{transform:translateY(-2px);box-shadow:0 12px 24px -14px rgba(40,10,30,.55)}
+.fills button:focus-visible{outline:3px solid var(--gold)}
+.fills__add{display:inline-block;margin-top:8px;font:700 13px var(--sans);color:var(--ribbon);text-decoration:underline;text-underline-offset:3px}
 .fills h3{font-size:17px}
 .fills p{font-size:14px;line-height:1.45;color:var(--muted);margin-top:4px}
 
@@ -190,6 +194,15 @@ p{margin:0}
 .ny__p{list-style:none;padding:0;margin:0 0 22px;display:flex;flex-wrap:wrap;gap:12px}
 .ny__p li{background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.35);border-radius:14px;padding:8px 16px;font-size:14px}
 .ny__p b{display:block;font:800 22px/1.2 var(--serif)}
+.ny__h{color:#fff;font-size:22px;margin:40px 0 16px}
+.ny__more{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ny__more button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:110px 1fr;gap:14px;align-items:center;width:100%;height:100%;background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.35);border-radius:18px;padding:10px;transition:background .2s}
+.ny__more button:hover{background:rgba(255,255,255,.24)}
+.ny__more button:focus-visible{outline:3px solid var(--gold)}
+.ny .ny__more img{width:110px;height:110px;aspect-ratio:1;border-radius:12px;border:0;transform:none;box-shadow:none;object-fit:cover}
+.ny__more span{font-size:14px;line-height:1.35;color:var(--on-dark)}
+.ny__more b{display:block;color:#fff;font:700 17px/1.25 var(--serif);margin-bottom:4px}
+.ny .ny__note{margin:16px 0 0;font-size:14px}
 
 /* corp */
 .corp{display:grid;grid-template-columns:.85fr 1.15fr;gap:48px;align-items:center}
@@ -308,6 +321,7 @@ p{margin:0}
   .perks__in{grid-template-columns:repeat(2,1fr)}
   .steps{grid-template-columns:repeat(2,1fr)}
   .ny__in{grid-template-columns:1fr}.ny img{max-width:240px}
+  .ny__more{grid-template-columns:1fr}
   .dlg__body{display:block}
   .dlg__body img{max-height:46vh}
   .dlg__txt{padding:22px}

@@ -39,10 +39,11 @@
       <span class="logo__txt"><span class="logo__name">Хочу Тортик</span><span class="logo__sub">авторская кондитерская</span></span>
     </a>
     <nav class="nav" id="nav" aria-label="Разделы">
-      <a href="#vitrina">Витрина</a>
-      <a href="#podbor">Начинки</a>
+      <a href="#vitrina">Меню и цены</a>
+      <a href="#ny">Новый год</a>
+      <a href="#nachinki">Начинки</a>
       <a href="#raboty">Работы</a>
-      <a href="#kompaniyam">Компаниям</a>
+      <a href="#o-marine">Обо мне</a>
       <a href="#otzyvy">Отзывы</a>
       <a href="#dostavka">Доставка</a>
     </nav>
@@ -85,28 +86,54 @@
   </ul>
 </section>
 
+<section class="ny" id="ny">
+  <div class="wrap ny__in">
+    <img src="img/chetverka.jpg" alt="Торт СуперЧетверка из четырёх вкусов" width="467" height="700">
+    <div>
+      <h2>Новый год: «СуперЧетверка»</h2>
+      <p>Четыре любимых вкуса в одном торте: медовик, «Молочная девочка», шоколад с вишней и «Красный бархат». 2,5 кг на большую компанию, можно половинку или четвертинку.</p>
+      <ul class="ny__p"><li><b>3 500 ₽</b>целый, 2,5 кг</li><li><b>2 000 ₽</b>половинка</li><li><b>1 000 ₽</b>четвертинка</li></ul>
+      <button class="btn btn--cream" type="button" data-order="Торт «СуперЧетверка»">Забронировать к Новому году</button>
+    </div>
+  </div>
+  <div class="wrap">
+    <h3 class="ny__h">Ещё к празднику</h3>
+    <ul class="ny__more" id="nyMore"></ul>
+    <p class="ny__note">Количество наборов ограничено, бронируйте заранее.</p>
+  </div>
+</section>
+
 <section class="sec sec--cream pipe" id="vitrina">
   <div class="wrap">
     <div class="head">
-      <h2>Витрина</h2>
-      <p>Нажмите на десерт, чтобы прочитать состав и сразу оставить заявку. Стоимость торта зависит от веса, начинки и декора.</p>
+      <h2>Меню и цены</h2>
+      <p>Нажмите на позицию, чтобы посмотреть фото и описание. Начинку для торта выберете ниже, цена торта зависит от веса и декора.</p>
     </div>
-    <div class="tabs" id="cTabs" role="tablist" aria-label="Разделы витрины">
+    <div class="tabs" id="cTabs" role="tablist" aria-label="Разделы меню">
       <button type="button" role="tab" aria-selected="true" data-t="cake">Торты</button>
       <button type="button" role="tab" aria-selected="false" data-t="mini">Бенто и капкейки</button>
       <button type="button" role="tab" aria-selected="false" data-t="roll">Рулеты, зефир, букеты</button>
-      <button type="button" role="tab" aria-selected="false" data-t="ny">Новый год</button>
     </div>
     <ul class="cat" id="cat"></ul>
-    <p class="note" id="cNote" hidden>Новогодние цены прошлого сезона. «СуперЧетверку» можно взять половинкой за 2 000 ₽ или четвертинкой за 1 000 ₽. Количество наборов ограничено, бронируйте заранее.</p>
+  </div>
+</section>
+
+<section class="sec sec--dots" id="nachinki">
+  <div class="wrap">
+    <div class="head">
+      <h2>Начинки для торта</h2>
+      <p>Выберите вкус для своего торта. Нажмите на начинку, и она попадёт в заявку.</p>
+    </div>
+    <ul class="fills" id="fills"></ul>
+    <p class="note">Несколько начинок можно соединить в одном торте, как в «СуперЧетверке». Вес подберём под количество гостей.</p>
   </div>
 </section>
 
 <section class="sec sec--choco pipe" id="podbor">
   <div class="wrap podbor">
     <div class="podbor__q">
-      <h2>Подберу начинку за&nbsp;5&nbsp;минут</h2>
-      <p class="podbor__lead">Ответьте на три вопроса, и я покажу подходящие начинки из 22. Выбранную можно сразу отправить в заявку.</p>
+      <h2>Не можете выбрать начинку?</h2>
+      <p class="podbor__lead">Ответьте на три вопроса, и я покажу, какие начинки подойдут именно вам. Выбранную можно сразу отправить в заявку.</p>
       <form id="pick" class="pick">
         <fieldset><legend>Какой бисквит?</legend>
           <label><input type="radio" name="base" value="light" checked><span>Светлый</span></label>
@@ -135,16 +162,6 @@
   </div>
 </section>
 
-<section class="sec sec--dots" id="nachinki">
-  <div class="wrap">
-    <div class="head">
-      <h2>Все начинки</h2>
-      <p>Классика, муссовые и ягодные вкусы. Можно соединить несколько начинок в одном торте, как в «СуперЧетверке».</p>
-    </div>
-    <ul class="fills" id="fills"></ul>
-  </div>
-</section>
-
 <section class="sec sec--cream pipe" id="raboty">
   <div class="wrap">
     <div class="head">
@@ -161,38 +178,6 @@
     </div>
     <ul class="works" id="works"></ul>
     <p class="more"><button class="btn btn--line" id="wMore" type="button">Показать ещё</button></p>
-  </div>
-</section>
-
-<section class="ny">
-  <div class="wrap ny__in">
-    <img src="img/chetverka.jpg" alt="Торт СуперЧетверка из четырёх вкусов" width="467" height="700" loading="lazy">
-    <div>
-      <h2>Новогодняя «СуперЧетверка»</h2>
-      <p>Четыре любимых вкуса в одном торте: медовик, «Молочная девочка», шоколад с вишней и «Красный бархат». 2,5 кг на большую компанию, можно половинку или четвертинку.</p>
-      <ul class="ny__p"><li><b>3 500 ₽</b>целый, 2,5 кг</li><li><b>2 000 ₽</b>половинка</li><li><b>1 000 ₽</b>четвертинка</li></ul>
-      <button class="btn btn--cream" type="button" data-order="Торт «СуперЧетверка»">Забронировать к Новому году</button>
-    </div>
-  </div>
-</section>
-
-<section class="sec sec--cream" id="kompaniyam">
-  <div class="wrap corp">
-    <div class="corp__txt">
-      <h2>Сладкие подарки для компаний</h2>
-      <p>Торт на юбилей фирмы, капкейки с логотипом к 23 Февраля, наборы пирожных к Новому году. Работаю с ИП и ООО и выдаю чеки, поэтому заказ легко провести через бухгалтерию.</p>
-      <ul class="ticks">
-        <li>Съедобная печать логотипа и надписи</li>
-        <li>Наборы капкейков и пирожных на весь коллектив</li>
-        <li>Доставка в офис</li>
-      </ul>
-      <button class="btn btn--choco" type="button" data-order="Подарки для компании">Обсудить заказ для компании</button>
-    </div>
-    <ul class="corp__pics">
-      <li><img src="img/orion.jpg" alt="Торт «Нам 1 год» для компании Орион" width="467" height="509" loading="lazy"><span>Компании Орион 1 год</span></li>
-      <li><img src="img/zub.jpg" alt="Торт на новоселье стоматологии" width="525" height="700" loading="lazy"><span>Новоселье стоматологии</span></li>
-      <li><img src="img/uchitel.jpg" alt="Торт ко Дню учителя" width="525" height="700" loading="lazy"><span>Ко Дню учителя</span></li>
-    </ul>
   </div>
 </section>
 
@@ -220,6 +205,26 @@
       <li><b>Забронируем дату</b>Лучше заранее, особенно к праздникам: даты разбирают быстро.</li>
       <li><b>Получите торт</b>Привезу по Нижнему Новгороду или договоримся о самовывозе.</li>
     </ol>
+  </div>
+</section>
+
+<section class="sec sec--dots" id="kompaniyam">
+  <div class="wrap corp">
+    <div class="corp__txt">
+      <h2>Сладкие подарки для компаний</h2>
+      <p>Торт на юбилей фирмы, капкейки с логотипом к 23 Февраля, наборы пирожных к Новому году. Работаю с ИП и ООО и выдаю чеки, поэтому заказ легко провести через бухгалтерию.</p>
+      <ul class="ticks">
+        <li>Съедобная печать логотипа и надписи</li>
+        <li>Наборы капкейков и пирожных на весь коллектив</li>
+        <li>Доставка в офис</li>
+      </ul>
+      <button class="btn btn--choco" type="button" data-order="Подарки для компании">Обсудить заказ для компании</button>
+    </div>
+    <ul class="corp__pics">
+      <li><img src="img/orion.jpg" alt="Торт «Нам 1 год» для компании Орион" width="467" height="509" loading="lazy"><span>Компании Орион 1 год</span></li>
+      <li><img src="img/zub.jpg" alt="Торт на новоселье стоматологии" width="525" height="700" loading="lazy"><span>Новоселье стоматологии</span></li>
+      <li><img src="img/uchitel.jpg" alt="Торт ко Дню учителя" width="525" height="700" loading="lazy"><span>Ко Дню учителя</span></li>
+    </ul>
   </div>
 </section>
 
